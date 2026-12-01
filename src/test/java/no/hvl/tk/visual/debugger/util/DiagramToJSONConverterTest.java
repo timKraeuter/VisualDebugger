@@ -61,25 +61,25 @@ class DiagramToJSONConverterTest {
         json,
         is(
             """
-        {
-          "objects" : [
             {
-              "id" : "Object_1",
-              "type" : "type",
-              "variableName" : "varName",
-              "attributeValues" : [
+              "objects" : [
                 {
-                  "name" : "attrName",
-                  "type" : "attrType",
-                  "value" : "attrValue"
+                  "id" : "Object_1",
+                  "type" : "type",
+                  "variableName" : "varName",
+                  "attributeValues" : [
+                    {
+                      "name" : "attrName",
+                      "type" : "attrType",
+                      "value" : "attrValue"
+                    }
+                  ],
+                  "links" : [ ]
                 }
               ],
-              "links" : [ ]
+              "empty" : false
             }
-          ],
-          "empty" : false
-        }
-        """
+            """
                 .replace("\n", "")
                 .replace(" ", "")));
   }
@@ -100,40 +100,40 @@ class DiagramToJSONConverterTest {
         json,
         is(
             """
-        {
-          "objects" : [
             {
-              "id" : "Object_1",
-              "type" : "type1",
-              "variableName" : "varName1",
-              "attributeValues" : [ ],
-              "links" : [ ]
-            },
-            {
-              "id" : "Object_2",
-              "type" : "type2",
-              "variableName" : "varName2",
-              "attributeValues" : [ ],
-              "links" : [ ]
+              "objects" : [
+                {
+                  "id" : "Object_1",
+                  "type" : "type1",
+                  "variableName" : "varName1",
+                  "attributeValues" : [ ],
+                  "links" : [ ]
+                },
+                {
+                  "id" : "Object_2",
+                  "type" : "type2",
+                  "variableName" : "varName2",
+                  "attributeValues" : [ ],
+                  "links" : [ ]
+                }
+              ],
+              "links" : [
+                {
+                  "id" : "Link_Object_1_to_Object_2_type_friend",
+                  "type" : "friend",
+                  "from" : "Object_1",
+                  "to" : "Object_2"
+                },
+                {
+                  "id" : "Link_Object_2_to_Object_1_type_enemy",
+                  "type" : "enemy",
+                  "from" : "Object_2",
+                  "to" : "Object_1"
+                }
+              ],
+              "empty" : false
             }
-          ],
-          "links" : [
-            {
-              "id" : "Link_Object_1_to_Object_2_type_friend",
-              "type" : "friend",
-              "from" : "Object_1",
-              "to" : "Object_2"
-            },
-            {
-              "id" : "Link_Object_2_to_Object_1_type_enemy",
-              "type" : "enemy",
-              "from" : "Object_2",
-              "to" : "Object_1"
-            }
-          ],
-          "empty" : false
-        }
-        """
+            """
                 .replace("\n", "")
                 .replace(" ", "")));
   }

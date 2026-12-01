@@ -131,13 +131,12 @@ public class StackFrameSessionListener implements XDebugSessionListener {
     userInterface.setLayout(new BorderLayout());
 
     final var activateButton = new JButton("Activate visual debugger");
-    activateButton.addActionListener(
-        actionEvent -> {
-          SharedState.setDebuggingActive(true);
-          this.userInterface.remove(activateButton);
-          this.debuggingVisualizer.debuggingActivated();
-          this.userInterface.revalidate();
-        });
+    activateButton.addActionListener(actionEvent -> {
+      SharedState.setDebuggingActive(true);
+      this.userInterface.remove(activateButton);
+      this.debuggingVisualizer.debuggingActivated();
+      this.userInterface.revalidate();
+    });
     this.userInterface.add(activateButton, BorderLayout.NORTH);
 
     this.userInterface.revalidate();

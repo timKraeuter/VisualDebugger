@@ -38,25 +38,25 @@ public final class BrowserDownloadHandler {
    */
   public static String buildInjectionScript(final String jsQueryCall) {
     return """
-        (function () {
-          function bind(id) {
-            var el = document.getElementById(id);
-            if (!el || el.__vdBound) { return; }
-            el.__vdBound = true;
-            el.addEventListener('click', function (e) {
-              var href = el.getAttribute('href') || '';
-              if (href.indexOf('data:') !== 0) { return; }
-              e.preventDefault();
-              var name = el.getAttribute('download') || 'diagram';
-              var content = decodeURIComponent(href.substring(href.indexOf(',') + 1));
-              var vdPayload = name + '\\n' + content;
-              %s;
-            }, true);
-          }
-          bind('js-download-board');
-          bind('js-download-svg');
-        })();
-        """
+    (function () {
+      function bind(id) {
+        var el = document.getElementById(id);
+        if (!el || el.__vdBound) { return; }
+        el.__vdBound = true;
+        el.addEventListener('click', function (e) {
+          var href = el.getAttribute('href') || '';
+          if (href.indexOf('data:') !== 0) { return; }
+          e.preventDefault();
+          var name = el.getAttribute('download') || 'diagram';
+          var content = decodeURIComponent(href.substring(href.indexOf(',') + 1));
+          var vdPayload = name + '\\n' + content;
+          %s;
+        }, true);
+      }
+      bind('js-download-board');
+      bind('js-download-svg');
+    })();
+    """
         .formatted(jsQueryCall);
   }
 

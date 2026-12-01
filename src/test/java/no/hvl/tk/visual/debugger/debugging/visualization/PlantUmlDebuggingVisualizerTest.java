@@ -20,10 +20,10 @@ class PlantUmlDebuggingVisualizerTest {
         PlantUmlDebuggingVisualizerTest.normalizeString(plantUMLString),
         is(
             """
-                                                                                               @startuml
-                                                                                               !pragma layout smetana
-                                                                                               @enduml
-                                                                                               """));
+            @startuml
+            !pragma layout smetana
+            @enduml
+            """));
   }
 
   @Test
@@ -38,15 +38,15 @@ class PlantUmlDebuggingVisualizerTest {
         PlantUmlDebuggingVisualizerTest.normalizeString(plantUMLString),
         is(
             """
-                                                                                               @startuml
-                                                                                               !pragma layout smetana
-                                                                                               object "PrimitiveVariables" as primitiveVariables {
-                                                                                               byte=1
-                                                                                               double=1.2
-                                                                                               int=1
-                                                                                               }
-                                                                                               @enduml
-                                                                                               """));
+            @startuml
+            !pragma layout smetana
+            object "PrimitiveVariables" as primitiveVariables {
+            byte=1
+            double=1.2
+            int=1
+            }
+            @enduml
+            """));
   }
 
   @Test
@@ -63,14 +63,14 @@ class PlantUmlDebuggingVisualizerTest {
         PlantUmlDebuggingVisualizerTest.normalizeString(plantUMLString),
         is(
             """
-                                                                                               @startuml
-                                                                                               !pragma layout smetana
-                                                                                               object "foldingWallTable:Product" as 1 {
-                                                                                               name="folding wall table"
-                                                                                               price=25
-                                                                                               }
-                                                                                               @enduml
-                                                                                               """));
+            @startuml
+            !pragma layout smetana
+            object "foldingWallTable:Product" as 1 {
+            name="folding wall table"
+            price=25
+            }
+            @enduml
+            """));
   }
 
   @NotNull private static String normalizeString(final String plantUMLString) {
@@ -97,14 +97,14 @@ class PlantUmlDebuggingVisualizerTest {
         PlantUmlDebuggingVisualizerTest.normalizeString(plantUMLString),
         is(
             """
-                                                                                               @startuml
-                                                                                               !pragma layout smetana
-                                                                                               object "1:Person" as 1
-                                                                                               object "2:Person" as 2
-                                                                                               1 --> 2 : friends
-                                                                                               2 --> 1 : friends
-                                                                                               @enduml
-                                                                                               """));
+            @startuml
+            !pragma layout smetana
+            object "1:Person" as 1
+            object "2:Person" as 2
+            1 --> 2 : friends
+            2 --> 1 : friends
+            @enduml
+            """));
   }
 
   @Test
@@ -153,19 +153,19 @@ class PlantUmlDebuggingVisualizerTest {
         PlantUmlDebuggingVisualizerTest.normalizeString(plantUMLString),
         is(
             """
-                                                                                               @startuml
-                                                                                               !pragma layout smetana
-                                                                                               map "hashMap:HashMap" as 1 {
-                                                                                               key1 => value2
-                                                                                               key3 => value4
-                                                                                               key5 => value6
-                                                                                               }
-                                                                                               map "otherMap:SomeOtherMap" as 5 {
-                                                                                               key7 => value8
-                                                                                               key9 => value10
-                                                                                               }
-                                                                                               @enduml
-                                                                                               """));
+            @startuml
+            !pragma layout smetana
+            map "hashMap:HashMap" as 1 {
+            key1 => value2
+            key3 => value4
+            key5 => value6
+            }
+            map "otherMap:SomeOtherMap" as 5 {
+            key7 => value8
+            key9 => value10
+            }
+            @enduml
+            """));
   }
 
   @Test
@@ -203,15 +203,15 @@ class PlantUmlDebuggingVisualizerTest {
         PlantUmlDebuggingVisualizerTest.normalizeString(plantUMLString),
         is(
             """
-                                                                                               @startuml
-                                                                                               !pragma layout smetana
-                                                                                               map "hashMap:HashMap" as 1 {
-                                                                                               key1 => value2
-                                                                                               key3 => null
-                                                                                               null => value4
-                                                                                               }
-                                                                                               @enduml
-                                                                                               """));
+            @startuml
+            !pragma layout smetana
+            map "hashMap:HashMap" as 1 {
+            key1 => value2
+            key3 => null
+            null => value4
+            }
+            @enduml
+            """));
   }
 
   private void addKeyValueToNode(final ODObject hashMapNode1) {
