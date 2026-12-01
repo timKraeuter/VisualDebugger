@@ -109,11 +109,10 @@ public class PlantUmlDebuggingVisualizer extends DebuggingInfoVisualizerBase {
     stringBuilder.append(" {\n");
     objectDiagram.getPrimitiveRootValues().stream()
         .sorted()
-        .forEach(
-            primitiveRootValue ->
-                stringBuilder.append(
-                    String.format(
-                        "%s=%s%n", primitiveRootValue.variableName(), primitiveRootValue.value())));
+        .forEach(primitiveRootValue ->
+            stringBuilder.append(
+                String.format(
+                    "%s=%s%n", primitiveRootValue.variableName(), primitiveRootValue.value())));
     stringBuilder.append("}\n");
   }
 
@@ -123,12 +122,11 @@ public class PlantUmlDebuggingVisualizer extends DebuggingInfoVisualizerBase {
         .sorted()
         // Ignore links already visualized in maps.
         .filter(odLink -> !mapLinks.contains(odLink))
-        .forEach(
-            link ->
-                stringBuilder.append(
-                    String.format(
-                        "%s --> %s : %s%n",
-                        link.getFrom().hashCode(), link.getTo().hashCode(), link.getType())));
+        .forEach(link ->
+            stringBuilder.append(
+                String.format(
+                    "%s --> %s : %s%n",
+                    link.getFrom().hashCode(), link.getTo().hashCode(), link.getType())));
   }
 
   private static void addObjectsToDiagramAndCollectLinks(
@@ -163,11 +161,10 @@ public class PlantUmlDebuggingVisualizer extends DebuggingInfoVisualizerBase {
         object.getAttributeValues().stream()
             // Sort so that objects with the same type have the same order of attributes
             .sorted(Comparator.comparing(ODAttributeValue::getName))
-            .forEach(
-                odAttributeValue ->
-                    stringBuilder.append(
-                        String.format(
-                            "%s=%s%n", odAttributeValue.getName(), odAttributeValue.getValue())));
+            .forEach(odAttributeValue ->
+                stringBuilder.append(
+                    String.format(
+                        "%s=%s%n", odAttributeValue.getName(), odAttributeValue.getValue())));
         stringBuilder.append("}\n");
       } else {
         stringBuilder.append("\n");
@@ -189,21 +186,20 @@ public class PlantUmlDebuggingVisualizer extends DebuggingInfoVisualizerBase {
 
     object.getLinks().stream()
         .sorted()
-        .forEach(
-            odLink -> {
-              final ODObject mapNode = odLink.getTo();
-              ignoredObjects.add(mapNode); // Dont visualize the node as an object anymore!
+        .forEach(odLink -> {
+          final ODObject mapNode = odLink.getTo();
+          ignoredObjects.add(mapNode); // Dont visualize the node as an object anymore!
 
-              final Optional<ODAttributeValue> key = mapNode.getAttributeByName(KEY);
-              final Optional<ODAttributeValue> value = mapNode.getAttributeByName(VALUE);
-              if (key.isPresent() || value.isPresent()) {
-                stringBuilder.append(
-                    String.format(
-                        "%s => %s%n",
-                        key.isPresent() ? key.get().getValue() : NULL,
-                        value.isPresent() ? value.get().getValue() : NULL));
-              }
-            });
+          final Optional<ODAttributeValue> key = mapNode.getAttributeByName(KEY);
+          final Optional<ODAttributeValue> value = mapNode.getAttributeByName(VALUE);
+          if (key.isPresent() || value.isPresent()) {
+            stringBuilder.append(
+                String.format(
+                    "%s => %s%n",
+                    key.isPresent() ? key.get().getValue() : NULL,
+                    value.isPresent() ? value.get().getValue() : NULL));
+          }
+        });
 
     stringBuilder.append("}\n");
   }

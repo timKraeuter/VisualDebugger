@@ -56,9 +56,8 @@ public class WebSocketDebuggingVisualizer extends DebuggingInfoVisualizerBase {
                 SharedState.getDebugLine())
             .serialize();
     SharedState.getWebsocketClients()
-        .forEach(
-            clientSession ->
-                VisualDebuggingAPIServerStarter.sendMessageToClient(clientSession, message));
+        .forEach(clientSession ->
+            VisualDebuggingAPIServerStarter.sendMessageToClient(clientSession, message));
   }
 
   @Override
@@ -73,12 +72,11 @@ public class WebSocketDebuggingVisualizer extends DebuggingInfoVisualizerBase {
     final var launchEmbeddedBrowserButton = new JButton("Launch embedded browser (experimental)");
     final var launchBrowserButton =
         new JButton(String.format("Launch browser (%s)", ServerConstants.getUiServerUrl()));
-    launchEmbeddedBrowserButton.addActionListener(
-        e -> {
-          this.debugUI.remove(launchEmbeddedBrowserButton);
-          this.debugUI.remove(launchBrowserButton);
-          launchEmbeddedBrowser();
-        });
+    launchEmbeddedBrowserButton.addActionListener(e -> {
+      this.debugUI.remove(launchEmbeddedBrowserButton);
+      this.debugUI.remove(launchBrowserButton);
+      launchEmbeddedBrowser();
+    });
     launchBrowserButton.addActionListener(
         e -> BrowserUtil.browse(ServerConstants.getUiServerUrl()));
     if (SharedState.isEmbeddedBrowserActive()) {
@@ -103,11 +101,10 @@ public class WebSocketDebuggingVisualizer extends DebuggingInfoVisualizerBase {
       // data: URLs used by the UI, so we intercept the click in JavaScript and save the file
       // through a regular IDE save dialog instead.
       downloadQuery = JBCefJSQuery.create((JBCefBrowserBase) browser);
-      downloadQuery.addHandler(
-          message -> {
-            BrowserDownloadHandler.saveDownload(message, debugUI);
-            return new JBCefJSQuery.Response("ok");
-          });
+      downloadQuery.addHandler(message -> {
+        BrowserDownloadHandler.saveDownload(message, debugUI);
+        return new JBCefJSQuery.Response("ok");
+      });
       downloadInjectionScript =
           BrowserDownloadHandler.buildInjectionScript(downloadQuery.inject("vdPayload"));
 
@@ -133,25 +130,23 @@ public class WebSocketDebuggingVisualizer extends DebuggingInfoVisualizerBase {
   }
 
   private static void startDebugAPIServerIfNeeded() {
-    ClassloaderUtil.runWithContextClassloader(
-        () -> {
-          if (SharedState.getDebugAPIServer() == null) {
-            final Server server = VisualDebuggingAPIServerStarter.runNewServer();
-            SharedState.setDebugAPIServer(server);
-          }
-          return null; // needed because of generic method.
-        });
+    ClassloaderUtil.runWithContextClassloader(() -> {
+      if (SharedState.getDebugAPIServer() == null) {
+        final Server server = VisualDebuggingAPIServerStarter.runNewServer();
+        SharedState.setDebugAPIServer(server);
+      }
+      return null; // needed because of generic method.
+    });
   }
 
   private static void startUIServerIfNeeded() {
-    ClassloaderUtil.runWithContextClassloader(
-        () -> {
-          if (SharedState.getUiServer() == null) {
-            final HttpServer server = UIServerStarter.runNewServer();
-            SharedState.setUIServer(server);
-          }
-          return null; // needed because of generic method.
-        });
+    ClassloaderUtil.runWithContextClassloader(() -> {
+      if (SharedState.getUiServer() == null) {
+        final HttpServer server = UIServerStarter.runNewServer();
+        SharedState.setUIServer(server);
+      }
+      return null; // needed because of generic method.
+    });
   }
 
   @Override

@@ -2,11 +2,11 @@ import net.ltgt.gradle.errorprone.errorprone
 
 plugins {
     java
-    id("org.jetbrains.intellij.platform") version "2.19.0"
-    id("org.sonarqube") version "7.5.0.8588"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
+    id("org.sonarqube") version "7.6.0.18749"
     jacoco
-    id("net.ltgt.errorprone") version "5.1.1"
-    id("com.diffplug.spotless") version "8.10.4"
+    id("net.ltgt.errorprone") version "5.2.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = "no.hvl.tk"
